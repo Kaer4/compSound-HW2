@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HW2 Keyboard</title>
+    <style>
+        body { font-family: system-ui, sans-serif; padding: 12px; max-width: 720px; }
+        section { margin: 14px 0; padding: 10px; border: 1px solid #ddd; border-radius: 6px; }
+        section h3 { margin: 0 0 8px 0; font-size: 14px; color: #333; }
+        .row { display: flex; align-items: center; gap: 10px; margin: 6px 0; flex-wrap: wrap; }
+        .row label { min-width: 100px; font-size: 13px; }
+        input[type="range"] { flex: 1; min-width: 120px; }
+        .val { min-width: 42px; font-variant-numeric: tabular-nums; font-size: 13px; color: #555; }
+        select { padding: 4px 8px; }
+    </style>
+</head>
+<body>
+<button>Click to Enable Audio</button>
+
+<div class="row">
+    <label for="waveform">Waveform</label>
+    <select id="waveform">
+        <option value="sine">Sine</option>
+        <option value="sawtooth">Sawtooth</option>
+        <option value="square">Square</option>
+    </select>
+    <label for="synthesis" style="margin-left: 12px;">Synthesis</label>
+    <select id="synthesis">
+        <option value="basic">Basic</option>
+        <option value="additive">Additive</option>
+        <option value="am">AM</option>
+        <option value="fm">FM</option>
+    </select>
+</div>
+
+<div class="row">
+    <span id="octave-display">Octave: +0</span>
+    <span style="color: gray; font-size: 12px;">(Up/down arrows to shift octave.)</span>
+</div>
+
+<section>
+    <h3>ADSR Envelope</h3>
+    <div class="row">
+        <label for="adsr-attack">Attack (s)</label>
+        <input type="range" id="adsr-attack" min="0.01" max="1" step="0.01" value="0.2">
+        <span class="val" id="adsr-attack-val">0.2</span>
+    </div>
+    <div class="row">
+        <label for="adsr-decay">Decay (s)</label>
+        <input type="range" id="adsr-decay" min="0.01" max="1" step="0.01" value="0.2">
+        <span class="val" id="adsr-decay-val">0.2</span>
+    </div>
+    <div class="row">
+        <label for="adsr-sustain">Sustain (0–1)</label>
+        <input type="range" id="adsr-sustain" min="0" max="1" step="0.05" value="0.7">
+        <span class="val" id="adsr-sustain-val">0.7</span>
+    </div>
+    <div class="row">
+        <label for="adsr-release">Release (s)</label>
+        <input type="range" id="adsr-release" min="0.05" max="2" step="0.01" value="0.3">
+        <span class="val" id="adsr-release-val">0.3</span>
+    </div>
+</section>
+
+<section>
+    <h3>Additive (partials)</h3>
+    <div class="row">
+        <label for="additive-count">Number of partials</label>
+        <input type="range" id="additive-count" min="3" max="6" step="1" value="3">
+        <span class="val" id="additive-count-val">3</span>
+    </div>
+</section>
+
+<section>
+    <h3>AM</h3>
+    <div class="row">
+        <label for="am-freq">Mod frequency (Hz)</label>
+        <input type="range" id="am-freq" min="1" max="40" step="0.5" value="8">
+        <span class="val" id="am-freq-val">8</span>
+    </div>
+    <div class="row">
+        <label for="am-depth">Depth (0–1)</label>
+        <input type="range" id="am-depth" min="0.1" max="1" step="0.05" value="0.5">
+        <span class="val" id="am-depth-val">0.5</span>
+    </div>
+</section>
+
+<section>
+    <h3>FM</h3>
+    <div class="row">
+        <label for="fm-freq">Mod frequency (Hz)</label>
+        <input type="range" id="fm-freq" min="20" max="800" step="10" value="300">
+        <span class="val" id="fm-freq-val">300</span>
+    </div>
+    <div class="row">
+        <label for="fm-index">Modulation index</label>
+        <input type="range" id="fm-index" min="0" max="400" step="5" value="200">
+        <span class="val" id="fm-index-val">200</span>
+    </div>
+</section>
+
+<section>
+    <h3>LFO</h3>
+    <div class="row">
+        <label for="lfo-enabled">Vibrato</label>
+        <input type="checkbox" id="lfo-enabled" checked>
+        <span class="val">On when checked</span>
+    </div>
+</section>
+
+<section>
+    <h3>Mix (blend with second mode)</h3>
+    <div class="row">
+        <label for="blend-mode">Blend mode</label>
+        <select id="blend-mode">
+            <option value="none">None</option>
+            <option value="basic">Basic</option>
+            <option value="additive">Additive</option>
+            <option value="am">AM</option>
+            <option value="fm">FM</option>
+        </select>
+    </div>
+    <div class="row">
+        <label for="blend-amount">Blend amount (0–100%) How much of the second mode to mix with the primary (100%=full second mode)</label>
+        <input type="range" id="blend-amount" min="0" max="100" step="5" value="0">
+        <span class="val" id="blend-amount-val">0%</span>
+    </div>
+</section>
+
+</body>
+<script src="main.js"></script>
+
+</html>
